@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(openspec --version)",
+      "Bash(rustc --version)",
+      "Bash(cargo --version)",
+      "Bash(npm --version)",
+      "Bash(pnpm --version)",
+      "Bash(cargo tauri *)",
+      "Bash(openspec --help)",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(curl -s -X POST http://127.0.0.1:9876/hook -H \"Content-Type: application/json\" -d '{\"event_type\": \"Notification\", \"data\": {\"reason\": \"[pomodoro] Starting project setup: Tauri 2 + TS scaffold created, writing OpenSpec proposals next\"}}')",
+      "Bash(openspec templates *)",
+      "Bash(openspec new *)",
+      "Read(//opt/homebrew/lib/node_modules/@fission-ai/openspec/schemas/spec-driven/templates/**)",
+      "Bash(npm run *)",
+      "Bash(cargo check *)",
+      "Bash(curl -s -X POST http://127.0.0.1:9876/hook -H \"Content-Type: application/json\" -d '{\"event_type\": \"Notification\", \"data\": {\"reason\": \"[pomodoro] Project scaffolded + 3 OpenSpec proposals written and validated. Requirements review found 5 blockers - need your call on 4 decisions.\"}}')",
+      "Bash(curl -s -X POST http://127.0.0.1:9876/hook -H \"Content-Type: application/json\" -d '{\"event_type\": \"Notification\", \"data\": {\"reason\": \"[pomodoro] Done. Tauri 2 scaffold + 3 OpenSpec proposals \\(114 tasks\\), reviewed and all blockers fixed. Ready to implement change 1.\"}}')",
+      "Bash(python3 scripts/gen_icons.py)",
+      "Bash(cargo test *)",
+      "Bash(cargo clippy *)",
+      "Bash(echo \"--- exit: $? ---\")",
+      "Bash(system_profiler SPDisplaysDataType)",
+      "Bash(screencapture -x /private/tmp/claude-501/-Users-esteban-chq-informalthinkers-pomodoro/713493b0-8dc8-4b04-ab38-a1baf6c0a4c6/scratchpad/full.png)",
+      "Bash(sips -Z 4000 /private/tmp/claude-501/-Users-esteban-chq-informalthinkers-pomodoro/713493b0-8dc8-4b04-ab38-a1baf6c0a4c6/scratchpad/full.png)",
+      "Bash(sips -g pixelWidth -g pixelHeight /private/tmp/claude-501/-Users-esteban-chq-informalthinkers-pomodoro/713493b0-8dc8-4b04-ab38-a1baf6c0a4c6/scratchpad/full.png)",
+      "Bash(pkill -f \"tauri dev\")",
+      "Bash(pkill -f \"target/debug/pomodoro\")",
+      "Bash(pkill -f \"node_modules/.bin/vite\")",
+      "Bash(python3 -)",
+      "Bash(mv SHEET __TRACKED_VAR__/sheet.png)",
+      "Bash(awk '{print \"running pid\", $2}')",
+      "Bash(git add *)"
+    ]
+  }
+}

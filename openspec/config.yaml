@@ -1,0 +1,55 @@
+schema: spec-driven
+
+context: |
+  Product: a Pomodoro timer that lives in the system tray / menu bar.
+  Targets macOS (first-class) and Linux (best-effort). No Windows, no mobile.
+
+  Tech stack:
+    - Tauri 2 (Rust backend, `src-tauri/`)
+    - TypeScript + Vite, vanilla DOM (no UI framework), `src/`
+    - Session data is stored as CSV. There is no database.
+
+  Platform reality that constrains every design decision:
+    - macOS uses NSStatusItem. It can render live text in the menu bar,
+      so a running countdown is visible without opening anything.
+    - Linux uses StatusNotifierItem/AppIndicator over DBus. GNOME has no
+      native tray and requires the AppIndicator shell extension. Text labels
+      beside the tray icon are honored by some desktop environments and
+      silently ignored by others.
+    - Therefore: the tray icon itself must carry enough meaning on its own.
+      Any text label is an enhancement, never the only way to read state.
+    - Left-click vs right-click on the tray is NOT reliably distinguishable
+      across Linux DEs. All actions must be reachable from the tray menu.
+
+  Timing rules:
+    - Deadlines are wall-clock based (compare timestamps), never tick-counted.
+      The machine will sleep mid-session and the timer must survive it.
+    - Accumulated running time is measured from a monotonic instant, so a system
+      clock jump can never fabricate recorded work.
+    - All timestamps are recorded in local time with UTC offset (RFC 3339),
+      using `chrono` - `time`'s now_local() fails in multithreaded processes.
+    - Recorded duration excludes paused time and is authoritative; timestamps
+      bracket a period rather than measure it.
+
+  Conventions:
+    - TypeScript strict mode. Avoid `any`.
+    - Rust: no `unwrap()` on paths that depend on user data or file I/O.
+    - Prefer simple solutions over clever ones.
+
+rules:
+  proposal:
+    - Include an explicit "Non-goals" section.
+    - State macOS vs Linux behavior differences wherever they diverge.
+  design:
+    - Call out how the design behaves across system sleep/wake.
+    - Call out what happens if the process exits while work is in progress.
+    - Note any Linux desktop-environment caveat that affects the approach.
+  specs:
+    - A MODIFIED requirement delta must restate the requirement in full,
+      not just the changed clause.
+    - Put SHALL or MUST on the FIRST line of a requirement body; the strict
+      validator does not look further and the error message is unhelpful.
+  tasks:
+    - Break tasks into chunks of at most 2 hours.
+    - Include a manual verification step for anything tray-related, because
+      tray behavior cannot be covered by unit tests.

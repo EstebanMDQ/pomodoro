@@ -1,0 +1,34 @@
+[package]
+name = "pomodoro"
+version = "0.1.0"
+description = "Tray-resident Pomodoro timer that logs sessions to monthly CSV files"
+authors = ["Esteban Soler"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "pomodoro_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# `tray-icon` gates TrayIconBuilder, `image-png` gates loading the PNG assets.
+# Neither is on by default.
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# chrono, not `time`: time's now_local() returns Err(IndeterminateOffset) on Unix
+# in a multithreaded process, and Tauri is multithreaded before our setup hook.
+chrono = { version = "0.4", features = ["clock", "serde"] }
+csv = "1"
+parking_lot = "0.12"
+ctrlc = { version = "3", features = ["termination"] }

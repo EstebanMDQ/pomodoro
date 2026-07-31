@@ -1,0 +1,106 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+
+  color: #1a1a1a;
+  background-color: #f4f4f4;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+/* --- rename window ----------------------------------------------------- */
+
+.rename {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100vh;
+}
+
+.rename label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+}
+
+.rename input {
+  font-size: 15px;
+  font-family: inherit;
+  padding: 8px 10px;
+  border: 1px solid #c4c4c4;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  outline: none;
+  user-select: text;
+}
+
+.rename input:focus {
+  border-color: #7a7a7a;
+}
+
+.hint {
+  font-size: 11px;
+  color: #888;
+}
+
+/* --- info window ------------------------------------------------------- */
+
+.info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100vh;
+}
+
+.info h1 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.info p {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 13px;
+  color: #444;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #f0f0f0;
+    background-color: #2a2a2a;
+  }
+
+  .rename label,
+  .hint {
+    color: #999;
+  }
+
+  .rename input {
+    background: #1f1f1f;
+    border-color: #4a4a4a;
+  }
+
+  .rename input:focus {
+    border-color: #8a8a8a;
+  }
+
+  .info p {
+    color: #c8c8c8;
+  }
+}

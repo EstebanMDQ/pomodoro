@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <title>Task name</title>
+    <script type="module" src="/src/rename.ts" defer></script>
+  </head>
+
+  <body>
+    <main class="rename">
+      <label for="task">Task name</label>
+      <input
+        id="task"
+        type="text"
+        maxlength="200"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Leave empty for Work / Rest"
+      />
+      <span class="hint">Enter to save, Escape to cancel</span>
+    </main>
+  </body>
+</html>
